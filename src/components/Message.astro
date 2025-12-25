@@ -1,0 +1,224 @@
+---
+// Mensaje principal de Navidad
+---
+
+<div class="message-container">
+  <h1 class="title">
+    <span class="title-line">¡Feliz</span>
+    <span class="title-line accent">Navidad!</span>
+  </h1>
+  <p class="subtitle">✨ 2025 ✨</p>
+  <p class="wish">
+    Que esta Navidad traiga paz, amor y felicidad<br>
+    a tu hogar y a todos los que amas
+  </p>
+  <div class="decorative-line">
+    <span>❄️</span>
+    <span>🎄</span>
+    <span>⭐</span>
+    <span>🎄</span>
+    <span>❄️</span>
+  </div>
+  <div class="countdown" id="countdown">
+    <p class="countdown-label">Cuenta regresiva para Navidad</p>
+    <div class="countdown-timer">
+      <div class="time-block">
+        <span class="time-value" id="days">00</span>
+        <span class="time-label">Días</span>
+      </div>
+      <div class="time-block">
+        <span class="time-value" id="hours">00</span>
+        <span class="time-label">Horas</span>
+      </div>
+      <div class="time-block">
+        <span class="time-value" id="minutes">00</span>
+        <span class="time-label">Min</span>
+      </div>
+      <div class="time-block">
+        <span class="time-value" id="seconds">00</span>
+        <span class="time-label">Seg</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .message-container {
+    text-align: center;
+    color: white;
+    padding: 2rem;
+  }
+
+  .title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+  }
+
+  .title-line {
+    display: block;
+  }
+
+  .title-line.accent {
+    color: var(--christmas-gold);
+    font-size: 5rem;
+    animation: title-glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes title-glow {
+    0% {
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 3px 3px 6px rgba(0, 0, 0, 0.3);
+    }
+    100% {
+      text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.4), 3px 3px 6px rgba(0, 0, 0, 0.3);
+    }
+  }
+
+  .subtitle {
+    font-size: 2rem;
+    color: var(--snow-white);
+    margin-bottom: 1.5rem;
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.05); }
+  }
+
+  .wish {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+
+  .decorative-line {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    animation: bounce-line 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce-line {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  .countdown {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.5rem 2rem;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .countdown-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .countdown-timer {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .time-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .time-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--christmas-gold);
+    font-family: 'Mountains of Christmas', cursive;
+    line-height: 1;
+  }
+
+  .time-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 768px) {
+    .title {
+      font-size: 2.5rem;
+    }
+
+    .title-line.accent {
+      font-size: 3rem;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+    }
+
+    .wish {
+      font-size: 1rem;
+      padding: 0 1rem;
+    }
+
+    .countdown-timer {
+      gap: 0.75rem;
+    }
+
+    .time-value {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+<script>
+  function updateCountdown() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    let christmas = new Date(currentYear, 11, 25); // December 25
+    
+    // If Christmas has passed this year, count to next year
+    if (now > christmas) {
+      christmas = new Date(currentYear + 1, 11, 25);
+    }
+    
+    const diff = christmas.getTime() - now.getTime();
+    
+    if (diff <= 0) {
+      // It's Christmas!
+      document.getElementById('days')!.textContent = '🎄';
+      document.getElementById('hours')!.textContent = '🎅';
+      document.getElementById('minutes')!.textContent = '🎁';
+      document.getElementById('seconds')!.textContent = '⭐';
+      document.querySelector('.countdown-label')!.textContent = '¡Es Navidad! 🎉';
+      return;
+    }
+    
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    
+    document.getElementById('days')!.textContent = days.toString().padStart(2, '0');
+    document.getElementById('hours')!.textContent = hours.toString().padStart(2, '0');
+    document.getElementById('minutes')!.textContent = minutes.toString().padStart(2, '0');
+    document.getElementById('seconds')!.textContent = seconds.toString().padStart(2, '0');
+  }
+  
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>

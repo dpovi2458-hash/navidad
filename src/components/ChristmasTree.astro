@@ -1,0 +1,198 @@
+---
+// Árbol de Navidad animado
+---
+
+<div class="tree-container">
+  <div class="star">⭐</div>
+  <div class="tree">
+    <div class="tree-layer layer-1"></div>
+    <div class="tree-layer layer-2"></div>
+    <div class="tree-layer layer-3"></div>
+    <div class="tree-layer layer-4"></div>
+    <div class="trunk"></div>
+  </div>
+  <div class="tree-ornaments">
+    <span class="ornament o1">🔴</span>
+    <span class="ornament o2">🟡</span>
+    <span class="ornament o3">🔵</span>
+    <span class="ornament o4">🟢</span>
+    <span class="ornament o5">🟣</span>
+    <span class="ornament o6">🔴</span>
+    <span class="ornament o7">🟡</span>
+    <span class="ornament o8">🔵</span>
+  </div>
+  <div class="tree-lights">
+    <span class="light l1"></span>
+    <span class="light l2"></span>
+    <span class="light l3"></span>
+    <span class="light l4"></span>
+    <span class="light l5"></span>
+    <span class="light l6"></span>
+  </div>
+  <div class="presents">
+    <div class="present p1">🎁</div>
+    <div class="present p2">🎁</div>
+    <div class="present p3">🎁</div>
+  </div>
+</div>
+
+<style>
+  .tree-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .star {
+    font-size: 3rem;
+    animation: star-glow 1s ease-in-out infinite alternate, star-spin 4s linear infinite;
+    filter: drop-shadow(0 0 20px gold);
+    z-index: 10;
+  }
+
+  @keyframes star-glow {
+    0% { transform: scale(1); filter: drop-shadow(0 0 20px gold); }
+    100% { transform: scale(1.2); filter: drop-shadow(0 0 40px gold); }
+  }
+
+  @keyframes star-spin {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(5deg) scale(1.1); }
+    50% { transform: rotate(0deg) scale(1); }
+    75% { transform: rotate(-5deg) scale(1.1); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+
+  .tree {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tree-layer {
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #228b22;
+    position: relative;
+    filter: drop-shadow(0 5px 15px rgba(0, 100, 0, 0.3));
+  }
+
+  .layer-1 {
+    border-left-width: 40px;
+    border-right-width: 40px;
+    border-bottom-width: 60px;
+    margin-bottom: -15px;
+  }
+
+  .layer-2 {
+    border-left-width: 60px;
+    border-right-width: 60px;
+    border-bottom-width: 70px;
+    margin-bottom: -15px;
+  }
+
+  .layer-3 {
+    border-left-width: 80px;
+    border-right-width: 80px;
+    border-bottom-width: 80px;
+    margin-bottom: -15px;
+  }
+
+  .layer-4 {
+    border-left-width: 100px;
+    border-right-width: 100px;
+    border-bottom-width: 90px;
+  }
+
+  .trunk {
+    width: 40px;
+    height: 50px;
+    background: linear-gradient(90deg, #5d4037, #8d6e63, #5d4037);
+    border-radius: 0 0 5px 5px;
+  }
+
+  .tree-ornaments {
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 50px;
+  }
+
+  .ornament {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: ornament-swing 2s ease-in-out infinite;
+  }
+
+  .o1 { top: 20px; left: 85px; animation-delay: 0s; }
+  .o2 { top: 60px; left: 60px; animation-delay: 0.3s; }
+  .o3 { top: 60px; right: 60px; animation-delay: 0.6s; }
+  .o4 { top: 110px; left: 40px; animation-delay: 0.9s; }
+  .o5 { top: 110px; right: 40px; animation-delay: 1.2s; }
+  .o6 { top: 160px; left: 25px; animation-delay: 1.5s; }
+  .o7 { top: 160px; right: 25px; animation-delay: 1.8s; }
+  .o8 { top: 200px; left: 85px; animation-delay: 2.1s; }
+
+  @keyframes ornament-swing {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .tree-lights {
+    position: absolute;
+    width: 200px;
+    height: 250px;
+    top: 50px;
+  }
+
+  .light {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    animation: light-blink 0.5s ease-in-out infinite alternate;
+  }
+
+  .l1 { top: 40px; left: 75px; background: #ff0000; animation-delay: 0s; }
+  .l2 { top: 80px; left: 50px; background: #00ff00; animation-delay: 0.2s; }
+  .l3 { top: 80px; right: 50px; background: #ffff00; animation-delay: 0.4s; }
+  .l4 { top: 130px; left: 30px; background: #00bfff; animation-delay: 0.6s; }
+  .l5 { top: 130px; right: 30px; background: #ff00ff; animation-delay: 0.8s; }
+  .l6 { top: 180px; left: 75px; background: #ff6600; animation-delay: 1s; }
+
+  @keyframes light-blink {
+    0% { 
+      opacity: 0.3; 
+      box-shadow: 0 0 5px currentColor;
+    }
+    100% { 
+      opacity: 1; 
+      box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+    }
+  }
+
+  .presents {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .present {
+    font-size: 2rem;
+    animation: present-bounce 1s ease-in-out infinite;
+  }
+
+  .p1 { animation-delay: 0s; }
+  .p2 { animation-delay: 0.3s; }
+  .p3 { animation-delay: 0.6s; }
+
+  @keyframes present-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+</style>

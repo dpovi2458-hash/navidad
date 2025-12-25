@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Snowfall from '../components/Snowfall.astro';
+import ChristmasTree from '../components/ChristmasTree.astro';
+import Ornaments from '../components/Ornaments.astro';
+import Message from '../components/Message.astro';
+import PhotoSection from '../components/PhotoSection.astro';
+---
+
+<Layout title="🎄 Feliz Navidad 2025 - Base 25 FII">
+  <main>
+    <Snowfall />
+    <div class="content">
+      <Ornaments />
+      <Message />
+      <PhotoSection />
+      <ChristmasTree />
+      <div class="lights-string"></div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    padding: 2rem;
+  }
+
+  .lights-string {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 50px,
+      #ff0000 50px,
+      #ff0000 55px,
+      transparent 55px,
+      transparent 100px,
+      #00ff00 100px,
+      #00ff00 105px,
+      transparent 105px,
+      transparent 150px,
+      #ffff00 150px,
+      #ffff00 155px,
+      transparent 155px,
+      transparent 200px,
+      #00bfff 200px,
+      #00bfff 205px
+    );
+    animation: lights-glow 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes lights-glow {
+    0% {
+      filter: brightness(1) drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+    100% {
+      filter: brightness(1.5) drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+    }
+  }
+</style>
